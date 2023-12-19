@@ -43,7 +43,10 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 4. **Links**
    - Machine : Client-1
    - Description : Ouvre un site web via une URL en ligne de commande pour vérifier la connexion Internet et la conversion d'URL en adresse IP par le serveur DNS.
-   - Analyse Personnelle : Confirme la connectivité Internet de "client1" après la résolution du problème.
+   - Analyse Personnelle : Confirmer la connectivité Internet de "client1" après la résolution du problème (à la fin).
+   - Output :
+
+![image](https://github.com/Y-Rowz/Admin/assets/146989128/9a36caee-fc8a-4dd4-8d5a-353434a08eed)
 
 5. **Wireshark**
    - Machines : Client-1 et DHCP
