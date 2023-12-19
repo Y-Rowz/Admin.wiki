@@ -35,7 +35,7 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 3. **Dig**
    - Machine : Client-1
    - Description : Confirme le fonctionnement correct d'un serveur DNS en utilisant une URL spécifique.
-   - Analyse Personnelle : Utilise `dig` sur "client1" avec l'IP du DNS pour confirmer la connectivité Internet et le bon fonctionnement du serveur DNS indiqué par "NOERROR" (n'est pas le cas ci-dessous).
+   - Analyse Personnelle : Utilise `dig` sur "client1" avec l'IP du DNS pour confirmer la connectivité Internet et le bon fonctionnement du serveur DNS indiqué par le status"NOERROR" (ce n'est pas le cas ci-dessous).
    - Output :
 
 ![image](https://github.com/Y-Rowz/Admin/assets/146989128/64d18b6a-38b3-4278-8167-4fe531202a8c)
