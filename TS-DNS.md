@@ -44,9 +44,6 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
    - Machine : Client-1
    - Description : Ouvre un site web via une URL en ligne de commande pour vérifier la connexion Internet et la conversion d'URL en adresse IP par le serveur DNS.
    - Analyse Personnelle : Confirme la connectivité Internet de "client1" après la résolution du problème.
-   - Output :
-
-
 
 5. **Wireshark**
    - Machines : Client-1 et DHCP
@@ -54,6 +51,7 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
    - Analyse Personnelle : Analyse des échanges entre le serveur DHCP et "client1", mettant en évidence l'absence de l'adresse IP du serveur DNS.
    - Output :
 
+![image](https://github.com/Y-Rowz/Admin/assets/146989128/dc155e50-7598-4659-a8d8-9719975e1212)
 
 
 6. **Traceroute**
@@ -78,7 +76,7 @@ La résolution au problème du serveur DHCP ne transmettant pas l'adresse IP du 
 
 Suite à l'ajout de cette option, le DHCP transmet enfin l'information du serveur de noms de domaine :
 
-image
+![image](https://github.com/Y-Rowz/Admin/assets/146989128/6a2470e8-0d65-4f8e-9355-c8c0568e6695)
 
 ---
 
@@ -99,7 +97,7 @@ Le client signale des problèmes d'accès à un site de l'intranet de l'entrepri
    - Analyse Personnelle : s'assurer que l'association adresse ip - URL soit correcte.
    - Output :
 
-
+![image](https://github.com/Y-Rowz/Admin/assets/146989128/628f6038-fe95-48ab-a0ea-f9b6c277f1cc)
 
 ### Symptômes Collectés
 
