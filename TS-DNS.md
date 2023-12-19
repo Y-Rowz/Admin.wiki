@@ -17,7 +17,7 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 #### _Outils utilisés_
 1. **Ping**
    - Machine : Client-1
-   - Description : analyse la connectivité réseau d'un client en testant la réponse d'une adresse IP ou d'une URL donnée.
+   - Description : Analyse la connectivité réseau d'un client en testant la réponse d'une adresse IP ou d'une URL donnée.
    - Analyse Personnelle : Le test a été concluant lors de l'utilisation d'une adresse IP, mais a échoué lors de l'utilisation d'une URL. Il est probable que le problème soit lié à la résolution DNS.
    - Output : 
 
@@ -53,18 +53,10 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 ![image](https://github.com/Y-Rowz/Admin/assets/146989128/dc155e50-7598-4659-a8d8-9719975e1212)
 
-
-6. **Traceroute**
-
-- Machine : Client-1
-- Description : Établit le chemin pris par les paquets entre la machine source et la destination, en affichant chaque saut intermédiaire.
-- Analyse Personnelle : Le traceroute indique que les premiers sauts sont réussis, mais il y a une interruption après le saut vers le serveur DNS. Cela confirme la suspicion de problème de résolution DNS rencontré lors du test "Ping".
-- Output : 
-
 ### Symptômes Collectés
 
-Suite au démarrage de la simulation et des services resolveur, DHCP et DNS, un essai a été effectué avec "client1".
-L'usage de la commande ping avec l'IP 8.8.8.8 (www.google.com) visait à évaluer la connectivité Internet.
+Suite au démarrage de la simulation et des services DHCP et DNS, un essai a été effectué avec "client1".
+L'usage de la commande ping avec l'IP 8.8.8.8 (`www.google.com`) visait à évaluer la connectivité Internet.
 En inspectant le fichier `/etc/resolv.conf`, il a été constaté qu'aucune configuration DNS n'était présente. Ainsi, pour accéder à un DNS, il est nécessaire que le DHCP lui transmette l'IP du serveur DNS.
 
 
@@ -105,11 +97,11 @@ Suite au lancement de la simulation et des services DHCP, DNS, et SOA, j'ai éva
 
 Afin de confirmer cette problématique, j'ai procédé à un ping vers [www.formation.lab](http://www.formation.lab/), révélant effectivement un problème de résolution pour cette URL. Pour approfondir l'analyse, une capture Wireshark a été lancée sur le réseau, accompagnée d'un nouveau ping pour examiner les réponses du DNS. Cette démarche a mis en évidence que le DNS ne fournissait pas l'adresse IP correcte du serveur intranet, mais une adresse différente. De plus, l'utilisation de nslookup sur [www.formation.lab](http://www.formation.lab/) a confirmé que le serveur DNS ne délivrait pas l'adresse IP attendue du serveur web intranet.
 
-image
+![image](https://github.com/Y-Rowz/Admin/assets/146989128/e4a523cf-6ba5-4a7a-894d-4a88e07d0f6b)
 
 Cette situation est discernable en utilisant la commande nslookup sur [www.formation.lab](http://www.formation.lab/), qui ne parvient pas à aboutir.
 
-image
+![image](https://github.com/Y-Rowz/Admin/assets/146989128/9508fde0-8bae-4c93-977d-3157adbdbc74)
 
 ### Description du problème
 
@@ -124,9 +116,9 @@ Il est nécessaire d'apporter des modifications à la configuration du serveur D
 
 ![image](https://github.com/Y-Rowz/Admin/assets/146989128/c7e9b9f6-9a78-4119-a540-df9ccde698f4)
 
-Effectuer un ping cers www.formation.lab fonctionne désormais.
+Effectuer un ping cers `www.formation.lab` fonctionne désormais.
 
-image
+![image](https://github.com/Y-Rowz/Admin/assets/146989128/bd76f8d6-8ea2-44b8-9375-58c103690531)
 
 ---
 
@@ -144,15 +136,17 @@ Erreur au démarrage du serveur SOA signalant que la zone `formation.lab` n'a pa
 6. **Nslookup**
 
 ### Symptômes Collectés
-Après le démarrage des serveurs, j'ai effectué plusieurs essais de ping sans succès. En explorant les détails du serveur SOA, j'ai remarqué qu'une erreur survenait lors du démarrage, indiquant que la zone `formation.lab` n'a pas pu s'initialiser correctement.
+Après le démarrage des serveurs, j'ai effectué plusieurs essais de ping sans succès. En explorant les détails du serveur SOA, j'ai remarqué qu'une erreur survenait lors du démarrage, indiquant que la zone `formation.lab` n'a pas pu être initialisé.
+
+![image](https://github.com/Y-Rowz/Admin/assets/146989128/27347a24-713b-4264-b871-4e2fb8b9ee69)
 
 ### Description du problème
-Après l'identification du problème, l'examen du fichier de zone DNS dans etc/bind/formation.lab a révélé des erreurs. La comparaison avec les fichiers SOA fonctionnels a mis en évidence des omissions importantes, notamment l'absence d'un point final dans le nom de domaine, essentiel pour signaler la fin du domaine dans la zone DNS. De plus, une correction a été apportée à la ligne @ IN MX 10 mail, devenant ainsi @ IN MX 10 mail.formation.lab. Ces ajustements ont permis un redémarrage sans incident du SOA.
+Après l'identification du problème, l'examen du fichier de zone DNS dans `etc/bind/formation.lab` a révélé des erreurs. La comparaison avec les fichiers SOA fonctionnels a mis en évidence des omissions importantes, notamment l'absence d'un point final dans le nom de domaine, essentiel pour signaler la fin du domaine dans la zone DNS. De plus, une correction a été apportée à la ligne `@ IN MX 10 mail`, devenant ainsi @ IN MX 10 mail.formation.lab. Ces ajustements ont permis un redémarrage sans incident du SOA.
 
 ### Proposition de solution
 Pour remédier à la situation, les modifications suivantes ont été apportées au fichier de zone DNS :
 
-- Ajout d'un point final au nom de domaine dans etc/bind/formation.lab.
+- Ajout d'un point final au nom de domaine dans `etc/bind/formation.lab.`
 - Correction de la ligne `@ IN MX 10 mail` en `@ IN MX 10 mail.formation.lab`.
 
 Ces ajustements ont facilité un redémarrage réussi du SOA. Pour confirmer l'efficacité des corrections, un test de ping sur [`www.formation.lab`] depuis le client a été effectué pour vérifier la connexion à l'intranet. Une vérification supplémentaire a confirmé que le SOA renvoyait correctement l'adresse IP associée à l'URL [`www.formation.lab`] (= 192.168.0.4).
