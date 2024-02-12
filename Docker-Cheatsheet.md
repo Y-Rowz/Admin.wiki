@@ -16,4 +16,7 @@ Docker Cheatsheet
 - docker run -p80:80 --name mon-serveur-web nginx
 - docker exec -it <nom-du-container> /bin/bash
 
-- apt update / apt install
+- apt update / apt install <command>
+- /usr/share/nginx/html/index.html
+- docker container commit <nom-container> <nom-image>
+
